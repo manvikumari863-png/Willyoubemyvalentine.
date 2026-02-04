@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Piyush 💘</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffd6e8, #fff1f7);
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 32px;
+      border-radius: 28px;
+      text-align: center;
+      width: 90%;
+      max-width: 380px;
+      box-shadow: 0 30px 70px rgba(0,0,0,0.15);
+      animation: pop 0.5s ease;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    h1 {
+      color: #ff4d6d;
+      font-size: 24px;
+      margin-bottom: 14px;
+    }
+
+    p {
+      font-size: 17px;
+      color: #555;
+      line-height: 1.55;
+      margin-bottom: 22px;
+    }
+
+    button {
+      border: none;
+      border-radius: 30px;
+      padding: 12px 28px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 6px;
+      transition: 0.3s;
+    }
+
+    #yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    #no {
+      background: #eee;
+      color: #444;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 22px;
+      animation: floatUp 4s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-120vh); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- MUSIC -->
+  <audio id="music" loop>
+    <source src="https://files.freemusicarchive.org/storage-freemusicarchive-org/music/no_curator/Keys_of_Moon/Relaxing/Keys_of_Moon_-_Carefree.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card" id="box">
+    <h1>Piyush 💘</h1>
+    <p>Will you be my Valentine?</p>
+    <button id="yes" onclick="yes1()">Yes 💖</button>
+    <button id="no" onclick="nope()">No 😐</button>
+  </div>
+
+  <script>
+    const box = document.getElementById("box");
+    const music = document.getElementById("music");
+
+    function startMusic() {
+      if (music.paused) music.play();
+    }
+
+    function startHearts() {
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "💗";
+        heart.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+      }, 230);
+    }
+
+    function nope() {
+      startMusic();
+      box.innerHTML = `
+        <h1>😒</h1>
+        <p>Nope. Wrong answer.<br>Try again.</p>
+        <button id="yes" onclick="yes1()">Yes 💖</button>
+      `;
+    }
+
+    function yes1() {
+      startMusic();
+      startHearts();
+      box.innerHTML = `
+        <h1>🥺💗</h1>
+        <p>Okay… but don’t rush.</p>
+        <button id="yes" onclick="yes2()">Next ✨</button>
+      `;
+    }
+
+    function yes2() {
+      box.innerHTML = `
+        <h1>💞</h1>
+        <p>
+          I’ve been smiling at my screen<br>
+          thinking about how you’d react to this.
+        </p>
+        <button id="yes" onclick="yes3()">Next 💕</button>
+      `;
+    }
+
+    function yes3() {
+      box.innerHTML = `
+        <h1>🌷</h1>
+        <p>
+          This isn’t some big dramatic thing,<br>
+          just something small, soft, and honest.
+        </p>
+        <button id="yes" onclick="yes4()">Next 🌸</button>
+      `;
+    }
+
+    function yes4() {
+      box.innerHTML = `
+        <h1>✨</h1>
+        <p>
+          I like the way you exist in my day.<br>
+          The way conversations feel lighter,<br>
+          the way moments feel warmer.
+        </p>
+        <button id="yes" onclick="yes5()">Next 🥺</button>
+      `;
+    }
+
+    function yes5() {
+      box.innerHTML = `
+        <h1>💖</h1>
+        <p>
+          You matter to me — quietly, genuinely.<br>
+          And I just wanted you to know that,<br>
+          without making it weird or loud.
+        </p>
+        <button id="yes" onclick="yes6()">One last slide 💘</button>
+      `;
+    }
+
+    function yes6() {
+      box.innerHTML = `
+        <h1>💘</h1>
+        <p>
+          That’s all.<br>
+          Just a little Valentine moment,<br>
+          made with a lot of care 💗
+        </p>
+        <p style="margin-top:20px; font-size:15px; color:#777;">
+          — Manvi
+        </p>
+      `;
+    }
+  </script>
+
+</body>
+</html>
